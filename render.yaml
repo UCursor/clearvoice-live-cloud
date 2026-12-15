@@ -1,0 +1,22 @@
+# Render Blueprint — free cloud AI server for ClearVoice Live.
+#
+# Deploy from the Render dashboard with:
+#   New +  ->  Blueprint  ->  paste this repository's public URL
+# or from a Docker service with Dockerfile path ./Dockerfile, plan Free.
+# The server downloads the tiny ONNX weights during Render's build step, so no
+# model files need to live in the repository.
+services:
+  - type: web
+    name: clearvoice-live
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /healthz
+    autoDeployTrigger: off
+    envVars:
+      - key: FASTENHANCER_MODEL
+        value: tiny
+      - key: FASTENHANCER_THREADS
+        value: "1"
+      - key: FASTENHANCER_WORKERS
+        value: "1"
